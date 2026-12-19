@@ -1,0 +1,9 @@
+{
+ "total": 94,
+ "desktop": "assets/frames/noel/desktop/f_{n}.webp",
+ "mobile": "assets/frames/noel/mobile/f_{n}.webp",
+ "largura": {
+  "desktop": 597,
+  "mobile": 420
+ }
+}
