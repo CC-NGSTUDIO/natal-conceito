@@ -172,6 +172,10 @@ console.assert(alvoNatal(new Date(2026, 11, 25, 10)).hoje, "dia 25 → hoje");
 console.assert(alvoNatal(new Date(2026, 11, 26)).data?.getFullYear() === 2027, "dia 26 → próximo ano");
 contar(); setInterval(contar, 1000);
 
+/* 6b. Árvore: as luzes só piscam com a árvore na tela (com movimento reduzido ficam acesas e paradas) */
+const arvore = $(".arvore");
+if (arvore && !reduzido) new IntersectionObserver((e) => arvore.classList.toggle("ligada", e[0].isIntersecting)).observe(arvore);
+
 /* 7. Compartilhar (Web Share; sem ele, copia o link) */
 const aviso = $(".aviso"); let avisoT = 0;
 const avisar = (txt) => { aviso.textContent = txt; aviso.classList.add("mostra"); clearTimeout(avisoT); avisoT = setTimeout(() => aviso.classList.remove("mostra"), 2400); };

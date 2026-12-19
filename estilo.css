@@ -176,11 +176,33 @@ section { scroll-margin-top: 96px; }
 .etiqueta-grande strong { font: 400 14px/1.6 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho-escuro); }
 
 /* ---------- Contagem ---------- */
-.contagem { background: var(--vermelho); color: #fff; padding: clamp(88px, 11vw, 140px) var(--m); text-align: center; }
+.contagem { background: var(--vermelho); color: #fff; padding: clamp(88px, 11vw, 140px) var(--m); text-align: center;
+  display: grid; grid-template-columns: minmax(240px, .78fr) 1.4fr; align-items: center; gap: clamp(24px, 4vw, 64px); }
+.contagem-conteudo { min-width: 0; }
+/* Árvore de Natal desenhada em SVG: luzes piscando, estrela brilhando, presentes embaixo */
+.arvore { margin: 0; justify-self: center; width: min(100%, 380px); }
+.arvore svg { width: 100%; height: auto; overflow: visible; }
+.ar-folha { fill: #12432F; }
+.ar-luzfolha { fill: #1c5c40; }
+.ar-neve-borda { fill: none; stroke: #F5F1EA; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 26 7 14 9; opacity: .92; }
+.ar-fio { fill: none; stroke: #E2B34B; stroke-width: 1.4; stroke-opacity: .7; }
+.ar-luz { animation: ar-pisca 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.41s); animation-play-state: paused; }
+.ar-ouro { fill: #FFD36B; } .ar-neve { fill: #FFFDF6; } .ar-verm { fill: #FF8A80; }
+.ar-bola.ar-ouro { fill: #E2B34B; } .ar-bola.ar-neve { fill: #F5F1EA; } .ar-bola.ar-verm { fill: #A51E24; }
+.ar-reflexo { fill: #fff; opacity: .7; }
+@keyframes ar-pisca { from { opacity: .3; } to { opacity: 1; } }
+.ar-estrela { fill: #FFD36B; stroke: #fff3cf; stroke-width: 1.2; stroke-linejoin: round; }
+.ar-halo { fill: #FFE7A3; opacity: .28; transform-box: fill-box; transform-origin: center; animation: ar-halo 2.4s ease-in-out infinite; animation-play-state: paused; }
+@keyframes ar-halo { 50% { opacity: .5; transform: scale(1.25); } }
+.ar-raios { stroke: #FFE7A3; stroke-width: 2; stroke-linecap: round; opacity: .85; transform-box: view-box; transform-origin: 150px 44px; animation: ar-gira 14s linear infinite; animation-play-state: paused; }
+@keyframes ar-gira { to { transform: rotate(360deg); } }
+.ar-aura { animation: ar-aura 3.2s ease-in-out infinite; animation-play-state: paused; }
+@keyframes ar-aura { 50% { opacity: .65; } }
+.arvore.ligada .ar-luz, .arvore.ligada .ar-halo, .arvore.ligada .ar-raios, .arvore.ligada .ar-aura { animation-play-state: running; }
 .contagem h2 { font: 400 clamp(2.6rem, 5vw, 4.4rem)/1 var(--display); margin-bottom: clamp(36px, 5vw, 56px); }
-.relogio { display: flex; justify-content: center; gap: clamp(10px, 3vw, 40px); }
-.relogio div { --raio-r: 26px; min-width: clamp(76px, 17vw, 200px); padding: clamp(14px, 2vw, 22px) 10px clamp(16px, 2vw, 22px); border-radius: var(--raio-r); background: rgb(20 20 20 / .14); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .2); }
-.relogio b { display: block; font: 400 clamp(52px, 10vw, 140px)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.relogio { display: flex; justify-content: center; gap: clamp(10px, 2vw, 28px); }
+.relogio div { --raio-r: 26px; flex: 1; min-width: 0; max-width: 190px; padding: clamp(14px, 2vw, 22px) 10px clamp(16px, 2vw, 22px); border-radius: var(--raio-r); background: rgb(20 20 20 / .14); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .2); }
+.relogio b { display: block; font: 400 clamp(52px, 7.4vw, 124px)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 .relogio span { display: block; margin-top: 8px; font-size: clamp(12px, 1.4vw, 15px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .contagem-nota { margin-top: 28px; font-size: 15px; color: #fff; }
 
@@ -206,6 +228,8 @@ section { scroll-margin-top: 96px; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
+  .contagem { grid-template-columns: 1fr; }
+  .arvore { width: min(60vw, 320px); }
   .cap, .cap-hero { width: min(400px, 40vw); }
   .varal { grid-template-columns: repeat(2, 1fr); }
   .sentido-grade { grid-template-columns: 1fr; gap: 36px; }
@@ -261,6 +285,7 @@ section { scroll-margin-top: 96px; }
   .final-texto { grid-row: 1; flex-direction: column; align-items: stretch; gap: 18px; padding-bottom: 0; }
   .final-acoes { justify-content: flex-start; }
   .rodape { grid-template-columns: 1fr; }
+  .arvore { width: min(72vw, 280px); }
 }
 
 /* ---------- Movimento reduzido: tudo parado e bonito ---------- */
