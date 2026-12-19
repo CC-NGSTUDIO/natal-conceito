@@ -100,7 +100,7 @@ function flutuar(t) {
   laco = 0;
   const s = t / 1000, alt = palco.firstElementChild.clientHeight || innerHeight;
   // no celular o texto fica em cima: a neve cai só da metade para baixo
-  const topo = celular ? alt * 0.42 : -alt * 0.05, curso = celular ? alt * 0.6 : alt * 1.08;
+  const topo = celular ? alt * 0.3 : -alt * 0.05, curso = celular ? alt * 0.42 : alt * 1.08; // celular: só a faixa do meio (texto em cima e embaixo)
   for (const g of flocos) {
     const dx = Math.sin(s * g.vel + g.fase) * g.amp + mx * g.d * 26;
     const pos = (s * g.queda + g.fase * 60) % curso; // cai devagar e volta pelo topo
@@ -115,10 +115,10 @@ for (const g of flocos) g.el.style.top = "0"; // a posição vertical vem do la�
 new IntersectionObserver((e) => { naTela = e[0].isIntersecting; ligar(); }).observe(palco);
 document.addEventListener("visibilitychange", ligar);
 if (mouse && !reduzido) palco.addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
-if (reduzido) flocos.forEach((g, i) => { // neve parada, longe do texto (à esquerda no computador, em cima no celular)
+if (reduzido) flocos.forEach((g, i) => { // neve parada, longe do texto (à esquerda no computador, na faixa do meio no celular)
   const x = sorte(i, 2), y = sorte(i, 3);
   if (!celular && x < 0.4) return (g.el.hidden = true);
-  g.el.style.transform = `translate3d(0, ${((celular ? 0.45 + y * 0.5 : 0.08 + y * 0.84) * innerHeight).toFixed(0)}px, 0)`;
+  g.el.style.transform = `translate3d(0, ${((celular ? 0.32 + y * 0.38 : 0.08 + y * 0.84) * innerHeight).toFixed(0)}px, 0)`;
 });
 ligar();
 

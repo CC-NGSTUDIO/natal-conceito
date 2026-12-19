@@ -103,7 +103,7 @@ section { scroll-margin-top: 96px; }
 .etiqueta--hero { right: calc(var(--m) + 2vw); top: 26svh; transform: rotate(4deg); transition: opacity .4s; }
 .palco:not([data-cap="0"]) .etiqueta--hero, .js-anima .palco.entrou:not([data-cap="0"]) .etiqueta--hero { opacity: 0; transition-delay: 0s; }
 /* QR do WhatsApp ao lado do Noel (só no hero, só no computador) */
-.qr { position: absolute; z-index: 4; right: calc(var(--m) + 3vw); top: calc(26svh + 120px); width: 136px; display: grid; gap: 12px; transform: rotate(-3deg); transition: opacity .4s; }
+.qr { --qr-w: 136px; position: absolute; z-index: 4; right: calc(var(--m) + 3vw); top: calc(26svh + 120px); width: var(--qr-w); display: grid; gap: 12px; transform: rotate(-3deg); transition: opacity .4s; }
 .palco:not([data-cap="0"]) .qr, .js-anima .palco.entrou:not([data-cap="0"]) .qr { opacity: 0; pointer-events: none; transition-delay: 0s; }
 .qr-card { --raio: 20px; --espaco: 12px; display: grid; gap: 10px; padding: var(--espaco); border-radius: var(--raio); background: var(--vermelho); color: #fff; text-decoration: none; box-shadow: 0 24px 40px -24px rgb(0 0 0 / .85); transition: transform .3s var(--ease), background-color .25s; }
 .qr-card:hover { transform: scale(1.04); background: var(--vermelho-escuro); }
@@ -112,7 +112,7 @@ section { scroll-margin-top: 96px; }
 .qr-codigo { position: relative; display: block; overflow: hidden; border-radius: max(0px, calc(var(--raio) - var(--espaco))); background: #fff; }
 .qr-codigo img { width: 100%; height: auto; padding: 8px; }
 .qr-linha { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--vermelho); box-shadow: 0 0 10px 2px rgb(212 42 47 / .55); animation: qr-le 2.2s ease-in-out infinite alternate; }
-@keyframes qr-le { to { transform: translateY(calc(136px - 2 * 12px - 3px)); } }
+@keyframes qr-le { to { transform: translateY(calc(var(--qr-w) - 2 * var(--espaco) - 3px)); } }
 .qr-nota { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: rgb(245 241 234 / .85); }
 .qr-nota svg { flex: none; width: 16px; height: 16px; color: #25D366; }
 .js-anima .qr { opacity: 0; transform: translateY(22px) rotate(-3deg); }
@@ -240,16 +240,20 @@ section { scroll-margin-top: 96px; }
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .barra { padding: 6px 6px 6px 18px; gap: 10px; }
+  .barra { padding: 6px 6px 6px 18px; gap: 10px; background: var(--asfalto); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .barra-nav { display: none; }
   .marca { font-size: 26px; margin-right: auto; }
   .btn-ava--barra { width: 50px; padding: 0; }
   .btn-ava--barra .btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .palco { height: 480vh; }
-  .giga-cap { font-size: min(24vw, 30svh); transform: translateY(2svh) scale(.94); }
-  .giga-cap.ativa { transform: translateY(2svh); }
+  /* celular: título no topo, palavra gigante inteira logo abaixo (acima da cabeça do Noel), texto embaixo sobre degradê */
+  .giga-cap { font-size: min(24vw, 30svh); transform: translateY(-16svh) scale(.94); }
+  .giga-cap.ativa { transform: translateY(-16svh); }
+  .palco-cola::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 3; pointer-events: none;
+    background: linear-gradient(to top, var(--fundo) 30%, color-mix(in srgb, var(--fundo) 72%, transparent) 62%, transparent); }
   .giga-cap[data-c="0"] { font-size: 32vw; }
-  .cap, .cap-hero { left: 20px; right: 20px; width: auto; top: calc(86px + env(safe-area-inset-top)); bottom: auto; }
+  .cap, .cap-hero { left: 20px; right: 20px; width: auto; top: calc(86px + env(safe-area-inset-top)); bottom: calc(48px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; }
+  .cap p, .hero-sub { margin-top: auto; }
   .cap h2 { font-size: clamp(1.75rem, 8vw, 2.2rem); margin-bottom: 8px; }
   .cap p { font-size: 15px; line-height: 1.5; }
   .hero-titulo { font-size: clamp(2.1rem, 10vw, 2.7rem); margin-bottom: 10px; }
@@ -260,13 +264,18 @@ section { scroll-margin-top: 96px; }
   .btn-ava .btn-txt, .btn-icone .btn-txt { opacity: 1; transform: none; }
   .btn-ava .btn-rosto { left: calc(100% - 28px); }
   .cap-hero .btn-ava .btn-rosto { left: calc(100% - 25px); }
-  .etiqueta--hero { right: 16px; top: auto; bottom: 22svh; padding: 10px 14px 10px 26px; font-size: 12px; }
+  .etiqueta--hero { left: 12px; right: auto; top: 47svh; bottom: auto; padding: 10px 14px 10px 26px; font-size: 12px; transform: rotate(-5deg); }
+  .js-anima .entrou .etiqueta--hero { transform: rotate(-5deg); }
   .etiqueta--hero b { font-size: 26px; }
   .trilho { right: 10px; top: auto; bottom: 24px; transform: none; display: flex; }
   .trilho li { width: 22px; height: 5px; }
   .trilho li.atual { width: 34px; height: 5px; }
   .dica { display: none; }
-  .qr { display: none; }
+  .qr { --qr-w: 96px; right: 12px; top: 50svh; gap: 0; }
+  .qr-card { --raio: 16px; --espaco: 8px; gap: 6px; }
+  .qr-titulo { font-size: 13px; }
+  .qr-codigo img { padding: 5px; }
+  .qr-nota { display: none; }
   .tradicoes-topo { grid-template-columns: 1fr; }
   .varal { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 46px 20px 36px; margin: 0 calc(var(--m) * -1); scrollbar-width: none; }
   .varal::-webkit-scrollbar { display: none; }
@@ -279,10 +288,11 @@ section { scroll-margin-top: 96px; }
   .etiqueta-grande strong { margin-top: 8px; }
   .relogio div { min-width: 0; flex: 1; padding: 12px 4px 14px; border-radius: 18px; }
   .relogio span { font-size: 12px; letter-spacing: .02em; }
-  .final { padding-top: 96px; grid-template-rows: auto 1fr; min-height: 100svh; }
-  .final-giga { font-size: 30vw; justify-content: flex-end; padding-bottom: 14svh; }
-  .final-noel { height: 54svh; }
-  .final-texto { grid-row: 1; flex-direction: column; align-items: stretch; gap: 18px; padding-bottom: 0; }
+  /* celular: texto, depois HO HO HO inteiro, depois o Noel encostando de leve na última linha */
+  .final { display: flex; flex-direction: column; padding-top: 96px; min-height: 0; }
+  .final-giga { position: relative; inset: auto; order: 2; margin-top: 36px; padding: 0; font-size: 30vw; }
+  .final-noel { position: relative; left: auto; order: 3; align-self: center; height: min(60svh, 520px); margin-top: -6vw; transform: none; }
+  .final-texto { order: 1; flex-direction: column; align-items: stretch; gap: 18px; padding-bottom: 0; }
   .final-acoes { justify-content: flex-start; }
   .rodape { grid-template-columns: 1fr; }
   .arvore { width: min(72vw, 280px); }
